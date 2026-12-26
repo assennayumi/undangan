@@ -1,0 +1,114 @@
+:root {
+    --yellow: #FFD166;
+    --bg: #0a0a0a;
+    --shadow: 0 2px 2px rgb(0 0 0 / 0.5);
+}
+
+
+body {
+    font-size: 1.2rem;
+    font-family: 'Irish Grover', sans-serif;
+    min-height: 2000px;
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow: hidden;
+    filter: none;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("./img/pintu.jpg") center / cover no-repeat;
+    z-index: -2;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: -20px;
+
+    background: url("./img/pintu.jpg") center / cover no-repeat;
+    filter: blur(20px);
+
+    -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        transparent 50%,
+        black 85%
+    );
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        transparent 30%,
+        black 85%
+    );
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero h2, .hero h3, .hero h1, .hero p {
+    text-shadow: var(--shadow);
+}
+
+.hero h2 {
+    font-family: 'Irish Grover', static;
+    font-size: 3rem;
+}
+
+
+.hero h1 {
+    font-size: 2.5rem;
+}
+
+.hero p {
+    font-family: 'Cinzel Decorative', static;
+    font-size: 0.9rem;
+}
+
+.hero a {
+    color: var(--yellow);
+    background-color: white;
+    font-family: 'Work Sans', sans-serif;
+    font-size: 1rem;
+    padding: 8px 16px;
+    display: inline-block;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+    box-shadow: var(--shadow);
+}
+
+.hero a:hover {
+    background-color: var(--yellow);
+    color: white;
+    transform: scale(1.1);
+}
+
+
+/* Media Query */
+/* laptop */
+@media (max-width: 992px) {
+    html {
+        font-size: 75%;
+    }
+}
+
+/* tablet */
+@media (max-width: 768px) {
+    html {
+        font-size: 625%;
+    }
+}
+
+
+/* mobile phone */
+@media (max-width: 576px) {
+    html {
+        font-size: 60%;
+    }
+}
